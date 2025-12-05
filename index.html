@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porte du Village Numérique Résistant - Nuit de l'Info 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2b3e, #1a4a6c, #2a6ca5);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #00b4d8, #0077b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .theme-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ffd166);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .door-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 180, 216, 0.2);
+        }
+        
+        .story-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 107, 107, 0.1);
+        }
+        
+        .village-section {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            border: 1px solid rgba(255, 209, 102, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #00b4d8;
+            border-bottom: 2px solid rgba(0, 180, 216, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        .door-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 209, 102, 0.2);
+        }
+        
+        .door {
+            position: relative;
+            width: 220px;
+            height: 350px;
+            background: linear-gradient(to right, #1a535c, #4ecdc4);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s;
+        }
+        
+        .door-lock {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd166, #ff9e00);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            box-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+            border: 3px solid #ffd166;
+        }
+        
+        .lock-icon {
+            font-size: 24px;
+            color: #333;
+        }
+        
+        .door-handle {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(to bottom, #06d6a0, #118ab2);
+            border-radius: 10px;
+            transform: translateY(-50%);
+        }
+        
+        .door-knob {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ef476f, #ff006e);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .input-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .secret-input {
+            width: 80%;
+            padding: 15px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(0, 180, 216, 0.3);
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .secret-input:focus {
+            outline: none;
+            border-color: #00b4d8;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+        }
+        
+        .try-button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            background: linear-gradient(to right, #ef476f, #ff9e00);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .try-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(239, 71, 111, 0.4);
+        }
+        
+        .hint-box {
+            background: rgba(0, 40, 85, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #06d6a0;
+        }
+        
+        .hint-title {
+            color: #06d6a0;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .story-text {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background-color: rgba(255, 209, 102, 0.15);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-style: italic;
+        }
+        
+        .clue-container {
+            background: rgba(30, 30, 30, 0.6);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+        
+        .clue-title {
+            color: #ff9e00;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .message {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .success {
+            background: rgba(6, 214, 160, 0.3);
+            color: #06d6a0;
+            border: 1px solid #06d6a0;
+            opacity: 1;
+        }
+        
+        .error {
+            background: rgba(239, 71, 111, 0.3);
+            color: #ef476f;
+            border: 1px solid #ef476f;
+            opacity: 1;
+        }
+        
+        .hidden-text {
+            color: rgba(255, 255, 255, 0.05);
+            user-select: none;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            line-height: 1.4;
+            transition: color 0.5s;
+        }
+        
+        .hidden-text:hover {
+            color: rgba(255, 255, 255, 0.15);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .instructions {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff9e00;
+        }
+        
+        .village-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .village-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .village-principles {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 40, 85, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .principles-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .principles-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .principles-list li:before {
+            content: "✓";
+            color: #06d6a0;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .principle-title {
+            color: #ffd166;
+            font-weight: bold;
+        }
+        
+        .hidden-message {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border-left: 4px solid #4ecdc4;
+            color: rgba(255, 255, 255, 0.1);
+            transition: color 0.5s;
+            cursor: default;
+            user-select: none;
+        }
+        
+        .hidden-message:hover {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .action-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 40, 85, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+        
+        .action-title {
+            color: #ffd166;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .action-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(to right, #00b4d8, #0077b6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .door-container {
+                height: 350px;
+            }
+            
+            .village-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> La Porte du Village Numérique Résistant</h1>
+            <div class="theme-badge">Nuit de l'Info 2025 - Le Village Numérique Résistant</div>
+            <p class="subtitle">Comment les établissements scolaires peuvent tenir tête aux Big Tech ?</p>
+        </header>
+        
+        <div class="instructions">
+            <p><i class="fas fa-lightbulb"></i> <strong>Comment déverrouiller la porte:</strong> Cette porte symbolise l'accès à un système éducatif numérique résistant et indépendant. Trouvez la phrase secrète cachée sur cette page pour ouvrir la porte vers un avenir numérique plus libre pour les établissements scolaires.</p>
+        </div>
+        
+        <div class="content-wrapper">
+            <section class="door-section">
+                <h2 class="section-title">La Porte de la Résistance Numérique</h2>
+                <div class="door-container">
+                    <div class="door" id="door">
+                        <div class="door-lock">
+                            <div class="lock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                        <div class="door-handle"></div>
+                        <div class="door-knob"></div>
+                    </div>
+                </div>
+                
+                <div class="input-section">
+                    <input type="text" class="secret-input" id="secretInput" placeholder="Entrez la phrase secrète de résistance...">
+                    <button class="try-button" id="tryButton"><i class="fas fa-key"></i> Déverrouiller l'Avenir</button>
+                </div>
+                
+                <div class="hint-box">
+                    <div class="hint-title"><i class="fas fa-question-circle"></i> Indice du Village</div>
+                    <p>La phrase secrète symbolise l'ouverture vers un numérique éducatif indépendant. Elle est cachée parmi les principes du Village Numérique Résistant. Cherchez un texte qui semble presque invisible...</p>
+                </div>
+                
+                <div id="message" class="message"></div>
+            </section>
+            
+            <section class="story-section">
+                <h2 class="section-title">Le Manifeste du Village</h2>
+                <div class="story-text">
+                    <p>Face à l'hégémonie des géants du numérique (GAFAM), les établissements scolaires doivent construire leur propre <span class="highlight">Village Numérique Résistant</span>. Ce n'est pas une simple alternative, mais un écosystème éducatif indépendant qui préserve la souveraineté numérique de nos écoles.</p>
+                    
+                    <p>La porte devant vous représente l'accès à cet écosystème. Pour l'ouvrir, il faut comprendre le mot de passe qui unit notre communauté éducative : <span class="highlight">"ouvrir sesime"</span>, une référence moderne au célèbre "Sésame ouvre-toi", mais adapté à notre combat pour l'ouverture et la transparence numérique.</p>
+                    
+                    <p>Cette porte ne s'ouvrira qu'à ceux qui comprennent que la résistance numérique commence par le partage de connaissances et la construction collective de solutions alternatives.</p>
+                </div>
+                
+                <div class="clue-container">
+                    <div class="clue-title"><i class="fas fa-eye"></i> Conseil de Résistance</div>
+                    <p>Les solutions sont souvent devant nous, mais rendues invisibles par l'habitude. Pour trouver la phrase secrète, regardez où le texte semble s'effacer, comme nos données personnelles dans les serveurs des Big Tech.</p>
+                </div>
+                
+                <div class="hidden-message" id="hiddenSecret">
+                    Le véritable pouvoir de résistance numérique ne vient pas des technologies propriétaires mais de notre capacité à ouvrir des espaces éducatifs libres. La clé pour déverrouiller cet avenir est la phrase ouvrir sesime, symbole d'ouverture et de transparence dans un monde numérique trop souvent fermé.
+                </div>
+            </section>
+        </div>
+        
+        <section class="village-section">
+            <h2 class="section-title">Construire le Village Numérique Résistant</h2>
+            
+            <div class="village-content">
+                <div class="village-info">
+                    <div class="story-text">
+                        <p><strong>Le défi de la Nuit de l'Info 2025</strong> est de concevoir comment les établissements scolaires peuvent développer leur propre écosystème numérique résilient face à la domination des GAFAM.</p>
+                        
+                        <p>Notre village numérique repose sur 5 piliers fondamentaux :</p>
+                        
+                        <div class="principles-list">
+                            <li><span class="principle-title">Souveraineté des données éducatives</span> - Reprendre le contrôle des données élèves et enseignants</li>
+                            <li><span class="principle-title">Logiciels libres et open source</span> - Privilégier les solutions transparentes et modifiables</li>
+                            <li><span class="principle-title">Interopérabilité des systèmes</span> - Éviter l'enfermement dans des écosystèmes propriétaires</li>
+                            <li><span class="principle-title">Éducation critique au numérique</span> - Former les citoyens numériques de demain</li>
+                            <li><span class="principle-title">Réseau collaboratif entre établissements</span> - Mutualiser les ressources et compétences</li>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="village-principles">
+                    <h3><i class="fas fa-tools"></i> Outils du Village Résistant</h3>
+                    <div class="story-text">
+                        <p>Pour construire ce village, nous disposons déjà d'alternatives concrètes :</p>
+                        <ul>
+                            <li><strong>Nextcloud</strong> pour le stockage et collaboration</li>
+                            <li><strong>Moodle</strong> pour les plateformes pédagogiques</li>
+                            <li><strong>Linux Éducation</strong> pour les systèmes d'exploitation</li>
+                            <li><strong>Framasoft</strong> pour les services dégooglisés</li>
+                            <li><strong>PeerTube</strong> pour l'hébergement vidéo</li>
+                        </ul>
+                        <p style="margin-top: 15px;">Chaque outil libre que nous adoptons est une brique de plus dans notre village numérique résistant.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-section">
+                <div class="action-title">Rejoignez le Mouvement</div>
+                <p>Participez à la construction du Village Numérique Résistant dans votre établissement :</p>
+                <div>
+                    <a href="#" class="action-button" onclick="alert('Commencez par auditer les outils numériques utilisés dans votre établissement !'); return false;"><i class="fas fa-search"></i> Audit des outils</a>
+                    <a href="#" class="action-button" onclick="alert('Formez-vous aux alternatives libres et open source !'); return false;"><i class="fas fa-graduation-cap"></i> Se former</a>
+                    <a href="#" class="action-button" onclick="alert('Partagez vos expériences avec d'autres établissements !'); return false;"><i class="fas fa-users"></i> Collaborer</a>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Porte du Village Numérique Résistant - Nuit de l'Info 2025 | Thème : "Comment les établissements scolaires peuvent tenir tête aux Big Tech ?"</p>
+            <p style="margin-top: 10px; color: #4ecdc4;">La résistance numérique commence par un premier pas : ouvrir sesime</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const door = document.getElementById('door');
+            const secretInput = document.getElementById('secretInput');
+            const tryButton = document.getElementById('tryButton');
+            const message = document.getElementById('message');
+            const hiddenSecret = document.getElementById('hiddenSecret');
+            
+            // Fonction pour vérifier la phrase secrète
+            function checkSecretPhrase() {
+                const userInput = secretInput.value.trim().toLowerCase();
+                const secretPhrase = "ouvrir sesime";
+                
+                if (userInput === secretPhrase) {
+                    // Phrase correcte - ouvrir la porte
+                    door.style.transform = "perspective(1000px) rotateY(-45deg)";
+                    door.style.transition = "transform 1.5s";
+                    
+                    // Changer l'icône de verrou
+                    const lockIcon = document.querySelector('.lock-icon');
+                    lockIcon.innerHTML = '<i class="fas fa-lock-open"></i>';
+                    lockIcon.parentElement.style.background = 'radial-gradient(circle, #06d6a0, #118ab2)';
+                    
+                    // Message de succès
+                    message.textContent = "La porte s'ouvre ! Accès au Village Numérique Résistant autorisé. Redirection vers l'interface de résistance...";
+                    message.className = "message success";
+                    
+                    // Effet de célébration
+                    door.style.boxShadow = "0 0 30px rgba(6, 214, 160, 0.7)";
+                    
+                    // Changer le fond pour indiquer le succès
+                    document.body.style.background = "linear-gradient(135deg, #0a3d2a, #1a7a5c, #2aaf8c)";
+                    
+                    // Redirection vers une page blanche après 3 secondes
+                    setTimeout(() => {
+                        // Créer une nouvelle page blanche avec un message
+                        const blankPage = `
+                            <!DOCTYPE html>
+                            <html lang="fr">
+                            <head>
+                                <meta charset="UTF-8">
+                                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                <title>Village Numérique Résistant</title>
+                                <style>
+                                    body {
+                                        background: linear-gradient(135deg, #0a3d2a, #1a7a5c, #2aaf8c);
+                                        color: white;
+                                        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                                        display: flex;
+                                        justify-content: center;
+                                        align-items: center;
+                                        height: 100vh;
+                                        margin: 0;
+                                        text-align: center;
+                                        padding: 20px;
+                                    }
+                                    .message-box {
+                                        background: rgba(0, 0, 0, 0.6);
+                                        padding: 40px;
+                                        border-radius: 15px;
+                                        max-width: 600px;
+                                        border: 2px solid #06d6a0;
+                                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                                    }
+                                    h1 {
+                                        color: #ffd166;
+                                        margin-bottom: 20px;
+                                    }
+                                    .return-button {
+                                        display: inline-block;
+                                        margin-top: 30px;
+                                        padding: 12px 25px;
+                                        background: linear-gradient(to right, #00b4d8, #0077b6);
+                                        color: white;
+                                        text-decoration: none;
+                                        border-radius: 8px;
+                                        font-weight: bold;
+                                        transition: transform 0.3s;
+                                    }
+                                    .return-button:hover {
+                                        transform: translateY(-3px);
+                                    }
+                                </style>
+                            </head>
+                            <body>
+                                <div class="message-box">
+                                    <h1>🚀 Bienvenue dans le Village Numérique Résistant !</h1>
+                                    <p>Vous avez réussi à déverrouiller la porte vers un avenir numérique éducatif indépendant.</p>
+                                    <p><strong>La résistance numérique commence ici.</strong></p>
+                                    <p>Cette page blanche symbolise l'espace libre que nous devons construire ensemble : un écosystème éducatif dégagé de l'emprise des GAFAM, où les établissements scolaires reprennent le contrôle de leur destin numérique.</p>
+                                    <p>Comme cette page, notre village numérique commence vierge, prêt à être construit avec nos valeurs : transparence, collaboration, souveraineté et résilience.</p>
+                                    <p>La phrase "ouvrir sesime" n'était pas qu'un mot de passe, mais un appel à l'action : ouvrir les systèmes, ouvrir les connaissances, ouvrir les possibilités.</p>
+                                    <p><em>Merci de participer à la Nuit de l'Info 2025 et à la construction de notre Village Numérique Résistant !</em></p>
+                                    <a href="login.html" " class="return-button">vers la page login!!!!</a>
+                                </div>
+                            </body>
+                            </html>
+                        `;
+                        
+                        // Ouvrir la nouvelle page
+                        const newWindow = window.open();
+                        newWindow.document.write(blankPage);
+                        newWindow.document.close();
+                        
+                    }, 3000);
+                } else {
+                    // Phrase incorrecte
+                    door.style.animation = "shake 0.5s";
+                    
+                    // Message d'erreur
+                    message.textContent = "La porte reste fermée. La phrase n'est pas correcte. Continuez à chercher la clé de la résistance numérique.";
+                    message.className = "message error";
+                    
+                    // Réinitialiser l'animation
+                    setTimeout(() => {
+                        door.style.animation = "";
+                    }, 500);
+                }
+                
+                // Effacer le champ de saisie
+                secretInput.value = "";
+            }
+            
+            // Événement pour le bouton d'essai
+            tryButton.addEventListener('click', checkSecretPhrase);
+            
+            // Permettre aussi la touche Entrée
+            secretInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkSecretPhrase();
+                }
+            });
+            
+            // Ajouter l'animation CSS pour l'effet de secousse
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0% { transform: translateX(0); }
+                    20% { transform: translateX(-10px); }
+                    40% { transform: translateX(10px); }
+                    60% { transform: translateX(-10px); }
+                    80% { transform: translateX(10px); }
+                    100% { transform: translateX(0); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Rendre le texte caché légèrement plus visible lorsqu'il est sélectionné
+            hiddenSecret.addEventListener('mouseup', function() {
+                if (window.getSelection().toString().includes("ouvrir sesime")) {
+                    hiddenSecret.style.color = "rgba(255, 255, 255, 0.5)";
+                    setTimeout(() => {
+                        hiddenSecret.style.color = "";
+                    }, 3000);
+                }
+            });
+            
+            // Ajouter un effet visuel lors du survol de la porte
+            door.addEventListener('mouseenter', function() {
+                door.style.boxShadow = "0 0 25px rgba(255, 209, 102, 0.6)";
+            });
+            
+            door.addEventListener('mouseleave', function() {
+                if (!door.style.transform.includes("rotateY")) {
+                    door.style.boxShadow = "0 0 20px rgba(0, 0, 0, 0.8)";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
